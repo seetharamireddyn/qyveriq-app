@@ -47,17 +47,11 @@
 .event-card {
   width: 100%;
   box-sizing: border-box;
-  padding: 26px;
-  background: #ffffff;
-  border: 1px solid #dce8f5;
-  border-radius: 18px;
-  box-shadow: 0 8px 28px rgba(10, 48, 90, 0.09);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform .22s ease;
 }
 
 .event-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 38px rgba(10, 48, 90, 0.14);
 }
 
 /* =========================================
@@ -73,8 +67,8 @@
 
 .event-poster-wrapper {
   padding: 10px;
-  background: #f0f7ff;
-  border-radius: 14px;
+  background: #f1f7f8;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -116,13 +110,8 @@
 }
 
 .event-category {
-  display: inline-block;
-  color: #079b91;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  display: inline-flex;
   margin-bottom: 10px;
-  text-transform: uppercase;
 }
 
 .event-date {
@@ -157,10 +146,10 @@
 }
 
 .event-highlights div {
-  padding: 13px;
-  background: #eff7ff;
-  border: 1px solid #e1edf8;
-  border-radius: 10px;
+  padding: 14px;
+  background: #f6f9fb;
+  border: 1px solid #e7edf2;
+  border-radius: 12px;
 }
 
 .event-highlights strong,
@@ -187,31 +176,12 @@
 ========================================= */
 
 .event-register-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: fit-content;
   gap: 9px;
   min-height: 46px;
   padding: 13px 28px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(100deg, #073b80, #079b91);
-  color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(7, 59, 128, 0.18);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.event-register-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 9px 22px rgba(7, 59, 128, 0.25);
-}
-
-.event-register-btn:focus-visible {
-  outline: 3px solid rgba(8, 166, 181, 0.35);
-  outline-offset: 3px;
 }
 
 /* =========================================
@@ -221,9 +191,9 @@
 .event-learning {
   margin-top: 26px;
   padding: 24px;
-  background: #f5f9ff;
-  border: 1px solid #e7eff8;
-  border-radius: 14px;
+  background: #f5f9fa;
+  border: 1px solid #e5eef0;
+  border-radius: 16px;
 }
 
 .event-learning h4 {
@@ -261,26 +231,20 @@
 .floating-events-btn {
   position: fixed;
   right: 24px;
-  top: 100px;
+  top: 92px;
   z-index: 1000;
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 250px;
   padding: 13px 17px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  background: linear-gradient(120deg, #062b59, #075b79);
-  color: #ffffff;
+  border-radius: 18px;
   text-align: left;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(4, 29, 61, 0.28);
   transition: transform 0.25s ease, box-shadow 0.25s ease, width 0.25s ease, height 0.25s ease, padding 0.25s ease;
 }
 
 .floating-events-btn:hover {
   transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(4, 29, 61, 0.35);
 }
 
 .events-btn-icon {
@@ -334,16 +298,10 @@
 
 .events-btn-badge {
   position: absolute;
-  top: -9px;
+  top: 5px;
   right: 12px;
-  padding: 4px 9px;
-  border-radius: 20px;
-  background: #11b8a7;
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* =========================================
@@ -373,7 +331,7 @@
 
   .floating-events-btn {
     right: 18px;
-    top: 100px;
+    top: 78px;
   }
 }
 
@@ -387,7 +345,6 @@
   }
 
   .event-card {
-    padding: 15px;
     border-radius: 14px;
   }
 
@@ -406,11 +363,25 @@
 
   .floating-events-btn {
     right: 12px;
-    top: 100px;
+    top: 74px;
     min-width: auto;
     max-width: calc(100% - 24px);
     padding: 10px 13px;
     gap: 9px;
+  }
+
+  .floating-events-btn:not(.is-minimized) {
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .floating-events-btn:not(.is-minimized) .events-btn-content,
+  .floating-events-btn:not(.is-minimized) .events-btn-arrow,
+  .floating-events-btn:not(.is-minimized) .events-btn-badge {
+    display: none;
   }
 
   .events-btn-icon {
@@ -436,8 +407,12 @@
 @media (max-width: 360px) {
   .floating-events-btn {
     right: 10px;
-    top: 100px;
+    top: 74px;
     padding: 9px 11px;
+  }
+
+  .floating-events-btn:not(.is-minimized) {
+    padding: 0;
   }
 }
 

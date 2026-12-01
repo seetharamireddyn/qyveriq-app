@@ -1,3 +1,89 @@
+@if (homeEventsSlideshowEnabled) {
+<section class="home-events section" aria-label="Upcoming events slideshow">
+  <div class="container">
+    @if (eventsLoadError && upcomingEvents.length === 0) {
+      <div class="home-events-status" role="alert">
+        <p>We couldn't load upcoming events right now.</p>
+        <button pButton type="button" class="home-events-retry" (click)="loadUpcomingEvents()">Try again</button>
+      </div>
+    } @else if (upcomingEvents.length > 0) {
+      @if (eventsLoadError) {
+        <div class="home-events-status" role="alert">
+          <p>Our live event list is temporarily unavailable. Showing upcoming event highlights.</p>
+          <button pButton type="button" class="home-events-retry" (click)="loadUpcomingEvents()">Try again</button>
+        </div>
+      }
+      <div class="home-events-carousel">
+        @for (event of upcomingEvents; track event.id; let eventIndex = $index) {
+          @if (eventIndex === currentEventIndex()) {
+            <article class="home-event-slide" [attr.aria-label]="'Event ' + (eventIndex + 1) + ' of ' + upcomingEvents.length">
+              <span class="home-event-status-badge">Upcoming</span>
+              @if (event.poster_url) {
+                <div class="home-event-poster">
+                  <img [src]="event.poster_url" [alt]="event.title + ' poster'">
+                </div>
+              } @else if (eventsLoading) {
+                <p class="home-events-status" role="status">Loading upcoming events...</p>
+              } @else {
+                <div class="home-event-poster home-event-poster-placeholder" aria-hidden="true">
+                  <span>{{ event.category }}</span>
+                  <strong>{{ event.title }}</strong>
+                </div>
+              }
+
+              <div class="home-event-content">
+                <p class="home-event-category">{{ event.category }}</p>
+                <p class="home-event-date">{{ event.event_date }}</p>
+                <h3>{{ event.title }}</h3>
+                <p class="home-event-description">{{ event.description }}</p>
+                <button pButton type="button" class="home-event-link" (click)="navigateToEvents()">
+                  Explore all events
+                </button>
+              </div>
+
+              @if (upcomingEvents.length > 1) {
+                <div class="home-events-controls" aria-label="Event slideshow controls">
+                  <div class="home-event-pagination" aria-label="Choose an event">
+                    @for (item of upcomingEvents; track item.id; let index = $index) {
+                      <button
+                        type="button"
+                        class="home-event-dot"
+                        [class.is-active]="index === currentEventIndex()"
+                        [attr.aria-label]="'Show event ' + (index + 1)"
+                        [attr.aria-current]="index === currentEventIndex() ? 'true' : null"
+                        (click)="selectEvent(index)">
+                      </button>
+                    }
+                  </div>
+                  <button
+                    pButton
+                    type="button"
+                    class="home-event-nav home-event-pause"
+                    [attr.aria-label]="autoRotationPaused() ? 'Resume slideshow' : 'Pause slideshow'"
+                    (click)="toggleAutoRotation()">
+                    @if (autoRotationPaused()) {
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"></path>
+                      </svg>
+                    } @else {
+                      <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14M16 5v14"></path>
+                      </svg>
+                    }
+                  </button>
+                </div>
+              }
+            </article>
+          }
+        }
+      </div>
+    } @else {
+      <p class="home-events-status">New training events are coming soon. Please check back for updates.</p>
+    }
+  </div>
+</section>
+}
+
 <section class="hero" id="home">
   <div class="hero-glow glow-one"></div>
   <div class="hero-glow glow-two"></div>
@@ -13,12 +99,15 @@
     </p>
 
     <div class="hero-actions">
-      <button class="primary-btn" type="button" (click)="navigateToServices()">Explore Our Services</button>
-      <button class="secondary-btn" type="button" (click)="openContactAssistant()">Talk to Our Team</button>
+      <button pButton class="primary-btn" type="button" (click)="navigateToServices()">Explore Our Services</button>
+      <button pButton severity="secondary" [outlined]="true" class="secondary-btn" type="button" (click)="openContactAssistant()">Talk to Our Team</button>
     </div>
 
     <div class="hero-points" aria-label="Our focus areas">
-      <span>Training</span><span>Consulting</span><span>Compliance</span><span>Support</span>
+      <p-chip label="Training"></p-chip>
+      <p-chip label="Consulting"></p-chip>
+      <p-chip label="Compliance"></p-chip>
+      <p-chip label="Support"></p-chip>
     </div>
   </div>
 </section>

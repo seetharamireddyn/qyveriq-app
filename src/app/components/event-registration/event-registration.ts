@@ -11,6 +11,9 @@ import {
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { InputTextModule } from 'primeng/inputtext';
 
 import {
   EventsService,
@@ -22,7 +25,10 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    ButtonModule,
+    DialogModule,
+    InputTextModule
   ],
   templateUrl: './event-registration.html',
   styleUrl: './event-registration.css'
@@ -36,6 +42,7 @@ export class EventRegistration implements OnChanges {
   eventMessage = '';
   eventMessageType: 'success' | 'error' = 'success';
   eventSubmitting = false;
+  dialogVisible = true;
 
   newRegistration = {
     eventId: '',
@@ -65,11 +72,20 @@ export class EventRegistration implements OnChanges {
 
       this.eventMessage = '';
       this.eventMessageType = 'success';
+      this.dialogVisible = true;
     }
   }
 
   closeEventRegistration(): void {
+    this.dialogVisible = false;
     this.close.emit();
+  }
+
+  onDialogVisibilityChange(visible: boolean): void {
+    this.dialogVisible = visible;
+    if (!visible) {
+      this.close.emit();
+    }
   }
 
   async submitEventRegistration(form: any): Promise<void> {

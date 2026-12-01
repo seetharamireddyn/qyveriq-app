@@ -21,7 +21,7 @@
       class="mobile-menu-toggle"
       (click)="toggleMobileMenu()"
       [attr.aria-expanded]="isMobileMenuOpen"
-      aria-label="Toggle navigation menu">
+      [attr.aria-label]="isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'">
 
       <span [class.open]="isMobileMenuOpen"></span>
       <span [class.open]="isMobileMenuOpen"></span>

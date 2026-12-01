@@ -27,12 +27,14 @@
     } @else {
       <div class="cards reviews-grid">
         @for (review of reviews; track review.id) {
-          <article class="review-card">
+          <p-card class="review-card" role="article">
             <div class="review-card-top">
-              <div class="review-stars" role="img" [attr.aria-label]="review.rating + ' out of 5 stars'">
-                {{ '★'.repeat(review.rating) }}
+              <div class="review-stars" role="img" [attr.aria-label]="(review.rating | number:'1.1-1') + ' out of 5 stars'">
+                @for (star of [1, 2, 3, 4, 5]; track star) {
+                  <span class="review-star" [style.--fill]="getStarFill(review.rating, star)" aria-hidden="true">★</span>
+                }
               </div>
-              <span class="review-rating-badge">{{ review.rating | number:'1.1-1' }} / 5</span>
+              <p-tag class="review-rating-badge" severity="warn" rounded [value]="(review.rating | number:'1.1-1') + ' / 5'"></p-tag>
             </div>
             <blockquote>{{ review.message }}</blockquote>
             <div class="review-author">
@@ -42,7 +44,7 @@
                 @if (review.company) { <small>{{ review.company }}</small> }
               </div>
             </div>
-          </article>
+          </p-card>
         } @empty {
           <p class="no-reviews">No customer reviews yet. Be the first to share your experience!</p>
         }
@@ -50,14 +52,14 @@
     }
 
     @if (!showReviewForm) {
-      <div class="review-cta">
+      <p-card class="review-cta">
         <div>
           <span class="review-cta-eyebrow">Your feedback matters</span>
           <h3>Have you worked with Qyveriq?</h3>
           <p>Share your experience and help others make confident decisions.</p>
         </div>
-        <button class="primary-btn" type="button" (click)="openReviewForm()">Write a Review</button>
-      </div>
+        <button pButton class="primary-btn" type="button" (click)="openReviewForm()">Write a Review</button>
+      </p-card>
     }
 
     @if (showReviewForm) {
@@ -65,21 +67,32 @@
         <h3>Share Your Experience</h3>
         <p>Tell us about your experience with Qyveriq.</p>
         <form (ngSubmit)="submitReview()">
-          <label>Your Name *<input type="text" name="reviewName" [(ngModel)]="newReview.name" required maxlength="100"></label>
-          <label>Company<input type="text" name="reviewCompany" [(ngModel)]="newReview.company" maxlength="150"></label>
-          <label>Rating *
-            <select name="reviewRating" [(ngModel)]="newReview.rating" required>
-              <option [ngValue]="5">★★★★★ - Excellent</option>
-              <option [ngValue]="4">★★★★ - Very Good</option>
-              <option [ngValue]="3">★★★ - Good</option>
-              <option [ngValue]="2">★★ - Average</option>
-              <option [ngValue]="1">★ - Poor</option>
-            </select>
-          </label>
-          <label>Your Review *<textarea name="reviewMessage" [(ngModel)]="newReview.message" required minlength="10" maxlength="1000" rows="4"></textarea></label>
+          <label>Your Name *<input pInputText type="text" name="reviewName" [(ngModel)]="newReview.name" required maxlength="100"></label>
+          <label>Company<input pInputText type="text" name="reviewCompany" [(ngModel)]="newReview.company" maxlength="150"></label>
+          <fieldset class="review-rating-field">
+            <legend>Rating *</legend>
+            <div class="review-rating-stars">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <span class="review-rating-star" [style.--fill]="getStarFill(newReview.rating, star)" aria-hidden="true">★</span>
+              }
+              <input
+                class="review-rating-slider"
+                type="range"
+                name="reviewRating"
+                min="0.1"
+                max="5"
+                step="0.1"
+                [(ngModel)]="newReview.rating"
+                [attr.aria-valuetext]="(newReview.rating | number:'1.1-1') + ' out of 5'"
+                aria-label="Choose a rating"
+                required>
+            </div>
+            <span class="review-rating-value">{{ newReview.rating | number:'1.1-1' }} out of 5</span>
+          </fieldset>
+          <label>Your Review *<textarea pTextarea name="reviewMessage" [(ngModel)]="newReview.message" required minlength="10" maxlength="1000" rows="4"></textarea></label>
           <div class="review-form-actions">
-            <button class="secondary-btn" type="button" (click)="closeReviewForm()">Cancel</button>
-            <button class="primary-btn" type="submit" [disabled]="reviewSubmitting">{{ reviewSubmitting ? 'Submitting...' : 'Submit Review' }}</button>
+            <button pButton severity="secondary" [outlined]="true" class="secondary-btn" type="button" (click)="closeReviewForm()">Cancel</button>
+            <button pButton class="primary-btn" type="submit" [disabled]="reviewSubmitting">{{ reviewSubmitting ? 'Submitting...' : 'Submit Review' }}</button>
           </div>
         </form>
       </div>

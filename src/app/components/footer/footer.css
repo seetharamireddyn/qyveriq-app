@@ -1,7 +1,7 @@
 footer {
-  padding: 24px 0;
-  background: #041b36;
-  border-top: 3px solid #12b8c5;
+  padding: 34px 0;
+  background: linear-gradient(115deg, #0a2038, #102b46);
+  border-top: 1px solid rgba(33, 183, 173, .55);
 }
 
 .footer-content {
@@ -10,22 +10,22 @@ footer {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-  color: #c8d8e5;
-  font-size: 12px;
+  color: #cad7e2;
+  font-size: 13px;
 }
 
 .footer-content img {
   box-sizing: border-box;
   width: 220px;
   height: 72px;
-  padding: 8px 12px;
+  padding: 8px 14px;
   object-fit: contain;
   background: #fff;
-  border-radius: 10px;
+  border-radius: 14px;
 }
 
 .footer-tagline {
-  color: #4bd2ce;
+  color: #8ce7dc;
   font-weight: 700;
   letter-spacing: .5px;
 }

@@ -1,5 +1,8 @@
 @if (!isOpen) {
   <button
+    pButton
+    severity="primary"
+    [rounded]="true"
     type="button"
     class="floating-chat-btn"
     aria-label="Open Qyveriq chat assistant"
@@ -24,32 +27,32 @@
         <div class="chat-avatar">Q</div>
         <div><strong id="chat-title">Qyveriq Assistant</strong><span>Pharma, life sciences &amp; technology</span></div>
       </div>
-      <button class="close-chat" type="button" (click)="closeChat()" aria-label="Close contact assistant">×</button>
+      <button pButton severity="secondary" text [rounded]="true" class="close-chat" type="button" (click)="closeChat()" aria-label="Close contact assistant">×</button>
     </div>
 
     @if (chatStep === 'welcome') {
       <div class="chat-body">
         <div class="bot-message"><strong>Hello! Welcome to Qyveriq.</strong><p>What would you like to discuss with our team?</p></div>
         <div class="topic-list">
-          <button type="button" (click)="chooseTopic('CSV and Pharma Training')"><span>🎓</span><span>CSV &amp; Pharma Training</span></button>
-          <button type="button" (click)="chooseTopic('Computer System Validation Support')"><span>✓</span><span>Computer System Validation</span></button>
-          <button type="button" (click)="chooseTopic('LIMS Master Data Training')"><span>🧪</span><span>LIMS Master Data Training</span></button>
-          <button type="button" (click)="chooseTopic('SOP and Documentation Support')"><span>📄</span><span>SOP &amp; Documentation</span></button>
-          <button type="button" (click)="chooseTopic('Digital and IT Solutions')"><span>💻</span><span>Digital &amp; IT Solutions</span></button>
-          <button type="button" class="inquiry-option" (click)="startInquiry()"><span>✉</span><span>General Inquiry</span></button>
+          <button pButton severity="secondary" [outlined]="true" type="button" (click)="chooseTopic('CSV and Pharma Training')"><span>🎓</span><span>CSV &amp; Pharma Training</span></button>
+          <button pButton severity="secondary" [outlined]="true" type="button" (click)="chooseTopic('Computer System Validation Support')"><span>✓</span><span>Computer System Validation</span></button>
+          <button pButton severity="secondary" [outlined]="true" type="button" (click)="chooseTopic('LIMS Master Data Training')"><span>🧪</span><span>LIMS Master Data Training</span></button>
+          <button pButton severity="secondary" [outlined]="true" type="button" (click)="chooseTopic('SOP and Documentation Support')"><span>📄</span><span>SOP &amp; Documentation</span></button>
+          <button pButton severity="secondary" [outlined]="true" type="button" (click)="chooseTopic('Digital and IT Solutions')"><span>💻</span><span>Digital &amp; IT Solutions</span></button>
+          <button pButton type="button" class="inquiry-option" (click)="startInquiry()"><span>✉</span><span>General Inquiry</span></button>
         </div>
       </div>
     } @else {
       <form class="chat-body inquiry-form" (ngSubmit)="sendInquiry()">
         <div class="bot-message"><strong>Let's talk about your requirement.</strong><p>{{ selectedTopic || 'General inquiry' }}. Share your details and your email application will open with the inquiry prepared.</p></div>
-        <label>Name <span>*</span><input type="text" name="name" [(ngModel)]="inquiry.name" required autocomplete="name" placeholder="Your full name"></label>
-        <label>Email <span>*</span><input type="email" name="email" [(ngModel)]="inquiry.email" required autocomplete="email" placeholder="you@example.com"></label>
-        <label>Company<input type="text" name="company" [(ngModel)]="inquiry.company" autocomplete="organization" placeholder="Company name (optional)"></label>
-        <label>Phone<input type="tel" name="phone" [(ngModel)]="inquiry.phone" autocomplete="tel" placeholder="+91 (optional)"></label>
-        <label>Message <span>*</span><textarea name="message" [(ngModel)]="inquiry.message" required rows="4" placeholder="Tell us how we can help..."></textarea></label>
+        <label>Name <span>*</span><input pInputText type="text" name="name" [(ngModel)]="inquiry.name" required autocomplete="name" placeholder="Your full name"></label>
+        <label>Email <span>*</span><input pInputText type="email" name="email" [(ngModel)]="inquiry.email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Company<input pInputText type="text" name="company" [(ngModel)]="inquiry.company" autocomplete="organization" placeholder="Company name (optional)"></label>
+        <label>Phone<input pInputText type="tel" name="phone" [(ngModel)]="inquiry.phone" autocomplete="tel" placeholder="+91 (optional)"></label>
+        <label>Message <span>*</span><textarea pTextarea name="message" [(ngModel)]="inquiry.message" required rows="4" placeholder="Tell us how we can help..."></textarea></label>
         <div class="form-actions">
-          <button class="back-btn" type="button" (click)="chatStep = 'welcome'">Back</button>
-          <button class="send-btn" type="submit">Prepare Inquiry ✉</button>
+          <button pButton severity="secondary" [outlined]="true" class="back-btn" type="button" (click)="chatStep = 'welcome'">Back</button>
+          <button pButton class="send-btn" type="submit">Prepare Inquiry ✉</button>
         </div>
         <small class="mail-note">This opens your default email app. Your message is not sent automatically.</small>
       </form>

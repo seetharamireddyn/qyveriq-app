@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Home } from './home';
+import { EventItem, EventsService } from '../../services/event.service';
 
 describe('Home', () => {
   let component: Home;
@@ -8,7 +10,14 @@ describe('Home', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Home]
+      imports: [Home],
+      providers: [
+        provideRouter([]),
+        {
+          provide: EventsService,
+          useValue: { getUpcomingEvents: () => Promise.resolve([]) }
+        }
+      ]
     })
     .compileComponents();
 
@@ -19,5 +28,28 @@ describe('Home', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('cycles through the event slideshow in both directions', () => {
+    const event = (id: string): EventItem => ({
+      id,
+      title: id,
+      category: 'Workshop',
+      description: '',
+      event_date: '2026-12-01',
+      mode: 'online',
+      status: 'upcoming',
+      is_published: true
+    });
+    component.upcomingEvents = [event('first'), event('second')];
+
+    component.nextEvent();
+    expect(component.currentEventIndex()).toBe(1);
+
+    component.nextEvent();
+    expect(component.currentEventIndex()).toBe(0);
+
+    component.previousEvent();
+    expect(component.currentEventIndex()).toBe(1);
   });
 });

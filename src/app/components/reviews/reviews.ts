@@ -2,11 +2,16 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Review, ReviewService } from '../../services/review.service';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { InputTextModule } from 'primeng/inputtext';
+import { TagModule } from 'primeng/tag';
+import { TextareaModule } from 'primeng/textarea';
 
 @Component({
   selector: 'app-reviews',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ButtonModule, CardModule, InputTextModule, TagModule, TextareaModule],
   templateUrl: './reviews.html',
   styleUrl: './reviews.css',
 })
@@ -25,6 +30,11 @@ export class Reviews {
     }
 
     return this.reviews.reduce((total, review) => total + review.rating, 0) / this.reviews.length;
+  }
+
+  getStarFill(rating: number, star: number): string {
+    const fill = Math.max(0, Math.min(1, rating - star + 1));
+    return `${fill * 100}%`;
   }
 
   getInitials(name: string): string {

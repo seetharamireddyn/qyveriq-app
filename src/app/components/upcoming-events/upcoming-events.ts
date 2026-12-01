@@ -18,6 +18,10 @@ import {
 import {
   EventRegistration
 } from '../event-registration/event-registration';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { ChipModule } from 'primeng/chip';
+import { TagModule } from 'primeng/tag';
 
 const legacySapLearningTopics = [
   'SAP in GxP Environments',
@@ -35,7 +39,11 @@ const legacySapLearningTopics = [
   standalone: true,
   imports: [
     CommonModule,
-    EventRegistration
+    EventRegistration,
+    ButtonModule,
+    CardModule,
+    ChipModule,
+    TagModule
   ],
   templateUrl: './upcoming-events.html',
   styleUrl: './upcoming-events.css'

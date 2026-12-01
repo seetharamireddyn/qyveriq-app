@@ -11,7 +11,7 @@
     <div class="event-grid">
 
       @for (event of upcomingEvents; track event.id) {
-      <article class="event-card">
+      <p-card class="event-card" role="article">
 
         <div class="event-main">
 
@@ -29,7 +29,7 @@
           <!-- Event details -->
           <div class="event-content">
 
-            <span class="event-category">{{ event.category }}</span>
+            <p-tag class="event-category" severity="info" rounded [value]="event.category"></p-tag>
 
             <span class="event-date">
               {{ event.event_date }}
@@ -55,7 +55,7 @@
               }
             </div>
 
-            <button type="button" class="event-register-btn" (click)="openEventRegistration(event)">
+            <button pButton type="button" class="event-register-btn" (click)="openEventRegistration(event)">
               Register Now →
             </button>
 
@@ -67,18 +67,18 @@
             <h4>What You'll Learn</h4>
             <div class="event-learning-grid">
               @for (topic of event.learning_topics ?? []; track topic) {
-                <span>{{ topic }}</span>
+                <p-chip class="event-topic" [label]="topic"></p-chip>
               }
             </div>
           </div>
         }
 
-      </article>
+      </p-card>
       } @empty {
-      <div class="no-events">
+      <p-card class="no-events">
         <h3>New Training Events Coming Soon!</h3>
         <p>Stay connected with Qyveriq for upcoming training sessions.</p>
-      </div>
+      </p-card>
       }
 
     </div>
@@ -86,7 +86,7 @@
 </section>
 
 <!-- Floating Upcoming Events Button -->
-<button type="button" class="floating-events-btn" (click)="toggleUpcomingEvents()"
+<button pButton severity="primary" [raised]="true" type="button" class="floating-events-btn" (click)="toggleUpcomingEvents()"
   [class.is-minimized]="showUpcomingEvents"
   [attr.aria-expanded]="showUpcomingEvents"
   [attr.aria-label]="showUpcomingEvents ? 'Close upcoming events panel' : 'Open upcoming events panel'"
@@ -104,11 +104,9 @@
     <small>Explore our training programs</small>
   </span>
 
-  <span class="events-btn-arrow">
-    <i class="pi pi-arrow-right"></i>
-  </span>
+  <span class="events-btn-arrow" aria-hidden="true">→</span>
 
-  <span class="events-btn-badge">NEW</span>
+  <p-tag class="events-btn-badge" value="NEW" severity="success" rounded></p-tag>
 </button>
 
 <app-event-registration
