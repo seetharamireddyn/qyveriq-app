@@ -1,7 +1,11 @@
-@if (homeEventsSlideshowEnabled) {
+@if (homeEventsSlideshowEnabled && (eventsLoading || upcomingEvents.length > 0 || eventsLoadError)) {
 <section class="home-events section" aria-label="Upcoming events slideshow">
   <div class="container">
-    @if (eventsLoadError && upcomingEvents.length === 0) {
+    @if (eventsLoading && upcomingEvents.length === 0) {
+      <div class="home-events-status" role="status">
+        <p>Loading upcoming events...</p>
+      </div>
+    } @else if (eventsLoadError && upcomingEvents.length === 0) {
       <div class="home-events-status" role="alert">
         <p>We couldn't load upcoming events right now.</p>
         <button pButton type="button" class="home-events-retry" (click)="loadUpcomingEvents()">Try again</button>
@@ -77,8 +81,6 @@
           }
         }
       </div>
-    } @else {
-      <p class="home-events-status">New training events are coming soon. Please check back for updates.</p>
     }
   </div>
 </section>

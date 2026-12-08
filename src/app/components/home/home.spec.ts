@@ -30,6 +30,34 @@ describe('Home', () => {
     expect(component).toBeTruthy();
   });
 
+  it('hides the homepage events section when there are no upcoming events', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.home-events')).toBeNull();
+  });
+
+  it('renders the event slide when upcoming events load', async () => {
+    const event: EventItem = {
+      id: 'upcoming',
+      title: 'Upcoming Workshop',
+      category: 'Workshop',
+      description: 'A practical workshop.',
+      event_date: '2026-12-10',
+      mode: 'online',
+      status: 'upcoming',
+      is_published: true
+    };
+    const eventsService = TestBed.inject(EventsService);
+    spyOn(eventsService, 'getUpcomingEvents').and.resolveTo([event]);
+
+    await component.loadUpcomingEvents();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.home-event-slide')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Upcoming Workshop');
+  });
+
   it('cycles through the event slideshow in both directions', () => {
     const event = (id: string): EventItem => ({
       id,
